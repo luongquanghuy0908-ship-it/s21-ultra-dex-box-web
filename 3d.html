@@ -1,0 +1,380 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Box PC S21 Ultra</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working column, 3D planner first, 2D plan below, wiring summary last */
+:root{--surface-0:#eef1ef;--surface-2:#ffffff;--page:#f7f8f7;--text-primary:#17201c;--text-secondary:#56645d;--border:#d6ddd9;--border-strong:#b9c3be;--bg-accent:#e1efff;--text-accent:#0c4a8c;--border-accent:#7fb0e6;--bg-danger:#fde8e8;--text-danger:#a32d2d;--border-danger:#e8a0a0;--text-success:#2f6b12;--radius:8px;--t:#56645d;--bg2:#ffffff;--f-body:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface-0:#121816;--surface-2:#1b2320;--page:#0c110f;--text-primary:#e6eee9;--text-secondary:#9aaaa2;--border:#2a3530;--border-strong:#3c4a44;--bg-accent:#14304f;--text-accent:#9fcaff;--border-accent:#3d6fa3;--bg-danger:#3b1717;--text-danger:#f2a3a3;--border-danger:#7a3434;--text-success:#9fd36b;--t:#9aaaa2;--bg2:#0e1412;color-scheme:dark}}
+:root[data-theme="dark"]{--surface-0:#121816;--surface-2:#1b2320;--page:#0c110f;--text-primary:#e6eee9;--text-secondary:#9aaaa2;--border:#2a3530;--border-strong:#3c4a44;--bg-accent:#14304f;--text-accent:#9fcaff;--border-accent:#3d6fa3;--bg-danger:#3b1717;--text-danger:#f2a3a3;--border-danger:#7a3434;--text-success:#9fd36b;--t:#9aaaa2;--bg2:#0e1412;color-scheme:dark}
+body{background:var(--page);color:var(--text-primary);font:15px/1.6 var(--f-body)}
+.page{max-width:920px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-size:26px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+h2{font-size:19px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+nav a{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text-primary);text-decoration:none;background:var(--surface-2)}
+section{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#wrap{position:relative;width:100%;height:520px;border-radius:12px;overflow:hidden;background:var(--surface-0);touch-action:none}
+@media (max-width:600px){#wrap{height:420px}}
+.lbl{position:absolute;font-size:11px;line-height:1.25;background:var(--surface-2);color:var(--text-primary);border:0.5px solid var(--border-strong);border-radius:5px;padding:1px 6px;transform:translate(-50%,-120%);pointer-events:none;white-space:nowrap}
+.lbl.sel{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.lbl.bad{background:var(--bg-danger);color:var(--text-danger);border-color:var(--border-danger)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar button{font:13px var(--f-body);padding:5px 11px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
+.bar button:focus-visible,nav a:focus-visible{outline:2px solid var(--text-accent);outline-offset:2px}
+.bar button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.bar button:disabled{opacity:.45;cursor:default}
+.info{font-size:13px;line-height:1.6;color:var(--text-secondary)}
+.info b{color:var(--text-primary);font-weight:500}
+.ok{color:var(--text-success)}.err{color:var(--text-danger)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text-secondary);align-items:center}
+.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+#copyBox{width:100%;min-height:150px;font:12px ui-monospace,Consolas,monospace;background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:8px;padding:8px;box-sizing:border-box}
+.card{background:var(--surface-0);border-radius:12px;padding:12px;overflow-x:auto}
+svg.plan{width:100%;min-width:560px;height:auto;display:block}
+svg.plan .ts{font:400 12px var(--f-body);fill:var(--text-secondary)}
+svg.plan .th{font:500 14px var(--f-body);fill:var(--text-primary)}
+ol{margin:0;padding-left:20px}
+ol li{margin-bottom:4px}
+pre{background:var(--surface-0);border-radius:10px;padding:12px;overflow-x:auto;font:12px/1.5 ui-monospace,Consolas,monospace;margin:0}
+</style>
+<div class="page">
+<header>
+<h1>Box PC S21 Ultra</h1>
+<p class="sub">S21 Ultra đã tháo pin, chạy pin giả 4,1V, dùng Samsung DeX. Hộp 17 × 16 × 4,5 cm.</p>
+<nav><a href="index.html">Xem ảnh</a><a href="#bo-tri-3d">Bố trí 3D</a><a href="#mat-bang-2d">Mặt bằng 2D</a><a href="#duong-dien">Đường điện</a></nav>
+</header>
+<section id="bo-tri-3d">
+<h2>Bố trí 3D</h2>
+<p class="sub">Bấm giữ linh kiện để kéo, kéo chỗ trống để xoay. Dây tự nối lại theo vị trí mới.</p>
+<div id="wrap"><canvas id="c" aria-label="Mô hình 3D kéo thả linh kiện trong hộp"></canvas><div id="labels"></div></div>
+<div class="bar">
+<button id="bRot" disabled>Xoay 90°</button>
+<button id="bUp" disabled>Nâng lên</button>
+<button id="bDn" disabled>Hạ xuống</button>
+<button id="vTop">Nhìn từ trên</button>
+<button id="vIso" class="on">Nhìn chéo</button>
+<button id="vWall">Vách cổng nguồn</button>
+<button id="bLbl" class="on">Nhãn</button>
+<button id="bIn" aria-label="Phóng to">+</button>
+<button id="bOut" aria-label="Thu nhỏ">−</button>
+<button id="bReset">Đặt lại</button>
+<button id="bSend">Sao chép bố trí</button>
+</div>
+<textarea id="copyBox" hidden readonly aria-label="Bố trí để sao chép"></textarea>
+<div class="leg"><span><i style="background:#d32f2f"></i>Dây +</span><span><i style="background:#1b1b1b;outline:1px solid #888"></i>Dây −</span><span><i style="background:#555"></i>Dây hub</span><span><i style="background:#4fc3f7"></i>Cổng, khe trên vách</span></div>
+<div class="info" id="sel"></div>
+<div class="info" id="chk"></div>
+</section>
+<section id="mat-bang-2d">
+<h2>Mặt bằng 2D</h2>
+<p class="sub">Nhìn từ trên xuống, đã bỏ nắp. Tỉ lệ 1 cm = 30 điểm ảnh.</p>
+<div class="card">
+<svg class="plan" viewBox="0 0 680 650" role="img"><title>Mặt bằng 2D hộp box PC S21 Ultra 17 x 16 cm</title><desc>Điện thoại nằm úp ở nửa sau, quạt tròn 6cm trên lưng máy, hub ở vách trước, cầu chì, tụ, XL4015 ở giữa, diode, cổng tròn, cổng USB-C và công tắc ở vách phải; dây đỏ, đen, dây quạt và dây hub.</desc>
+<line x1="60" y1="40" x2="570" y2="40" stroke="var(--t)" stroke-width="0.8"/>
+<line x1="60" y1="34" x2="60" y2="46" stroke="var(--t)" stroke-width="0.8"/><line x1="570" y1="34" x2="570" y2="46" stroke="var(--t)" stroke-width="0.8"/>
+<text class="th" x="315" y="30" text-anchor="middle">17 cm</text>
+<line x1="40" y1="60" x2="40" y2="540" stroke="var(--t)" stroke-width="0.8"/>
+<line x1="34" y1="60" x2="46" y2="60" stroke="var(--t)" stroke-width="0.8"/><line x1="34" y1="540" x2="46" y2="540" stroke="var(--t)" stroke-width="0.8"/>
+<text class="th" x="34" y="300" text-anchor="end">16</text><text class="ts" x="34" y="316" text-anchor="end">cm</text>
+<rect x="60" y="60" width="510" height="480" fill="none" stroke="var(--t)" stroke-width="2.5"/>
+<g fill="var(--t)" opacity="0.5"><rect x="120" y="56" width="26" height="6"/><rect x="170" y="56" width="26" height="6"/><rect x="220" y="56" width="26" height="6"/><rect x="270" y="56" width="26" height="6"/><rect x="320" y="56" width="26" height="6"/></g>
+<rect x="63" y="63" width="495" height="228" rx="18" fill="#1c1c1e"/>
+<rect x="405" y="70" width="146" height="214" rx="6" fill="#1f5e3a" opacity="0.85"/>
+<rect x="66" y="70" width="74" height="214" rx="6" fill="#1f5e3a" opacity="0.85"/>
+<rect x="475" y="172" width="75" height="105" rx="10" fill="#0d0d0d" stroke="#444" stroke-width="1"/>
+<rect x="368" y="141" width="27" height="72" rx="2" fill="#2e7d4f" stroke="#9ccc9c" stroke-width="1"/>
+<rect x="397" y="162" width="30" height="30" rx="2" fill="#d9b23a"/>
+<text class="ts" x="80" y="282" style="fill:#c7cbd1">S21 Ultra nằm úp, bỏ kính lưng</text>
+<circle cx="240" cy="177" r="90" fill="#3a3a3a" fill-opacity="0.55" stroke="#bdbdbd" stroke-width="2"/>
+<circle cx="240" cy="177" r="26" fill="#555"/>
+<path d="M240 151 Q 270 105 300 125 L 262 165 Z" fill="#6a6a6a"/>
+<path d="M264 186 Q 318 196 310 228 L 258 200 Z" fill="#6a6a6a"/>
+<path d="M232 202 Q 216 254 184 240 L 220 196 Z" fill="#6a6a6a"/>
+<path d="M216 172 Q 162 168 168 134 L 222 160 Z" fill="#6a6a6a"/>
+<text class="ts" x="240" y="96" text-anchor="middle" style="fill:#f1f1f1">Quạt Ø6cm, nằm trên lưng máy</text>
+<rect x="56" y="166" width="10" height="22" fill="#4fc3f7"/>
+<rect x="56" y="188" width="6" height="120" fill="#4fc3f7" opacity="0.55"/>
+<rect x="106" y="444" width="406" height="90" rx="5" fill="#9aa3ab"/>
+<g fill="#1a1a1a"><rect x="129" y="527" width="54" height="7"/><rect x="225" y="527" width="18" height="7"/><rect x="270" y="527" width="18" height="7"/><rect x="315" y="527" width="21" height="7"/><rect x="360" y="527" width="14" height="7"/><rect x="396" y="527" width="14" height="7"/></g>
+<rect x="490" y="470" width="22" height="40" fill="#555"/>
+<rect x="129" y="538" width="290" height="5" fill="#4fc3f7"/>
+<text class="th" x="300" y="485" text-anchor="middle" style="fill:#1d2328">Hub 13,5cm</text>
+<text class="ts" x="300" y="503" text-anchor="middle" style="fill:#2c3238">cổng quay ra vách trước</text>
+<rect x="285" y="295" width="225" height="46" rx="5" fill="#1a1a1a"/>
+<rect x="350" y="311" width="100" height="14" rx="7" fill="#cfe8ff"/>
+<text class="ts" x="320" y="322" text-anchor="middle" style="fill:#e0e0e0">Cầu chì</text>
+<text class="ts" x="480" y="322" text-anchor="middle" style="fill:#e0e0e0">5A</text>
+<rect x="219" y="345" width="69" height="39" rx="12" fill="#1a3d8f"/>
+<rect x="219" y="377" width="69" height="5" fill="#d9dde3"/>
+<text class="ts" x="252" y="366" text-anchor="middle" style="fill:#ffffff">Tụ 2200µF</text>
+<rect x="297" y="354" width="162" height="78" rx="3" fill="#1e5aa8"/>
+<rect x="297" y="356" width="18" height="74" fill="#2e8b57"/><rect x="441" y="356" width="18" height="74" fill="#2e8b57"/>
+<circle cx="306" cy="378" r="5" fill="#cfd3d8"/><circle cx="306" cy="408" r="5" fill="#cfd3d8"/>
+<circle cx="450" cy="378" r="5" fill="#cfd3d8"/><circle cx="450" cy="408" r="5" fill="#cfd3d8"/>
+<rect x="345" y="362" width="56" height="24" rx="2" fill="#111"/>
+<text class="ts" x="373" y="378" text-anchor="middle" style="fill:#3cff7a">4.10</text>
+<text class="ts" x="378" y="415" text-anchor="middle" style="fill:#ffffff">XL4015</text>
+<rect x="518" y="304" width="24" height="8" fill="#111"/><rect x="520" y="304" width="4" height="8" fill="#ddd"/>
+<rect x="518" y="322" width="24" height="8" fill="#111"/><rect x="520" y="322" width="4" height="8" fill="#ddd"/>
+<rect x="548" y="312" width="20" height="24" rx="3" fill="#333" stroke="#888" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="562" y="348" width="5" height="60" fill="#5b3fb5"/><rect x="552" y="371" width="14" height="14" fill="#c0c6cc"/>
+<rect x="540" y="418" width="28" height="22" rx="2" fill="#222"/>
+<circle cx="580" cy="324" r="8" fill="none" stroke="#4fc3f7" stroke-width="4"/>
+<rect x="572" y="372" width="9" height="12" rx="3" fill="#4fc3f7"/>
+<rect x="572" y="417" width="12" height="24" rx="2" fill="#c62828" stroke="#4fc3f7" stroke-width="2"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M548 320 L542 308" stroke="#d32f2f" stroke-width="3"/>
+<path d="M552 371 L546 340 L542 326" stroke="#d32f2f" stroke-width="3"/>
+<path d="M518 308 L514 312 L514 425 L540 429" stroke="#d32f2f" stroke-width="3"/>
+<path d="M518 326 L514 326" stroke="#d32f2f" stroke-width="3"/>
+<path d="M540 436 L522 436 L522 352 L505 352 L505 341" stroke="#d32f2f" stroke-width="3"/>
+<path d="M285 318 L292 347 L470 347 L470 378 L455 378" stroke="#d32f2f" stroke-width="3"/>
+<path d="M548 332 L530 340 L530 400 L478 400 L478 408 L455 408" stroke="#9a9a9a" stroke-width="5"/>
+<path d="M548 332 L530 340 L530 400 L478 400 L478 408 L455 408" stroke="#222" stroke-width="3"/>
+<path d="M552 392 L530 392" stroke="#9a9a9a" stroke-width="5"/><path d="M552 392 L530 392" stroke="#222" stroke-width="3"/>
+<path d="M301 378 L288 356" stroke="#d32f2f" stroke-width="3"/>
+<path d="M301 408 L288 374" stroke="#9a9a9a" stroke-width="5"/><path d="M301 408 L288 374" stroke="#222" stroke-width="3"/>
+<path d="M290 352 L345 282 L376 214" stroke="#d32f2f" stroke-width="3"/>
+<path d="M290 370 L360 284 L388 214" stroke="#9a9a9a" stroke-width="5"/><path d="M290 370 L360 284 L388 214" stroke="#222" stroke-width="3"/>
+<path d="M301 378 L296 392 L205 392 L205 300 L236 264" stroke="#d32f2f" stroke-width="2.5"/>
+<path d="M301 408 L195 408 L195 300 L224 262" stroke="#9a9a9a" stroke-width="4.5"/><path d="M301 408 L195 408 L195 300 L224 262" stroke="#222" stroke-width="2.5"/>
+<path d="M106 489 L78 466 L72 330 L62 300 L61 188" stroke="#555" stroke-width="6"/>
+</g>
+<text class="ts" x="600" y="320">Cổng tròn 12V</text>
+<text class="ts" x="600" y="382">Cổng USB-C</text>
+<text class="ts" x="600" y="398">(sạc PD)</text>
+<text class="ts" x="600" y="434">Công tắc</text>
+<text class="ts" x="530" y="292" text-anchor="middle">2 diode</text>
+<text class="ts" x="315" y="560" text-anchor="middle">Khe khoét lộ cổng hub (vách trước)</text>
+<text class="ts" x="140" y="430" text-anchor="middle">Dây quạt</text>
+<text class="ts" x="140" y="446" text-anchor="middle">đỏ + đen</text>
+<text class="ts" x="100" y="350">Dây</text><text class="ts" x="100" y="366">hub</text>
+<text class="ts" x="220" y="48" text-anchor="middle">Khe thoát gió (vách sau)</text>
+<line x1="60" y1="590" x2="88" y2="590" stroke="#d32f2f" stroke-width="3"/><text class="ts" x="94" y="594">Dây +</text>
+<line x1="150" y1="590" x2="178" y2="590" stroke="#9a9a9a" stroke-width="5"/><line x1="150" y1="590" x2="178" y2="590" stroke="#222" stroke-width="3"/><text class="ts" x="184" y="594">Dây −</text>
+<line x1="240" y1="590" x2="268" y2="590" stroke="#555" stroke-width="6"/><text class="ts" x="274" y="594">Dây hub</text>
+<rect x="340" y="585" width="22" height="10" fill="#4fc3f7"/><text class="ts" x="368" y="594">Cổng, khe khoét trên vách</text>
+<text class="ts" x="60" y="620">Dây hub chạy trong rãnh khoét dọc vách trái tới đầu USB-C bẻ góc. Diode đặt sát bên trái cổng tròn.</text>
+<text class="ts" x="60" y="638">Tỉ lệ: 1 cm = 30 điểm ảnh. Nhìn từ trên xuống, đã bỏ nắp.</text>
+</svg>
+</div>
+</section>
+<section id="duong-dien">
+<h2>Đường điện</h2>
+<pre>Cổng tròn 12V ──► Diode 1 ──┐
+                            ├──► Công tắc ──► Cầu chì 5A ──► XL4015 IN
+Cổng USB-C ──► Mạch PD 9V ──► Diode 2 ──┘
+
+XL4015 OUT 4,1V ──► Tụ 2200µF ──► Mạch bảo vệ pin cũ ──► S21 Ultra
+               └──► Quạt Ø6cm (đỏ vào OUT+, đen vào OUT−)</pre>
+<ol>
+<li>Dây − của cổng tròn và cổng USB-C nối chung, đi thẳng vào IN− của XL4015.</li>
+<li>Vạch trên thân diode quay về phía công tắc. Sọc trắng trên tụ là chân −.</li>
+<li>Chỉnh XL4015 ra đúng 4,1V bằng đồng hồ VOM trước khi nối vào điện thoại. Đo lại cực + và − tại đầu dây.</li>
+<li>Hub cắm vào điện thoại qua đầu USB-C bẻ góc 90°. Dây hub chạy trong rãnh khoét dọc vách trái.</li>
+</ol>
+<p class="sub">Kích thước hub (khoảng 13–13,5 cm) và độ dày quạt (giả sử 1,5 cm) là ước tính. Đo hàng thật trước khi khoét hộp.</p>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>function showCopy(t){const a=document.getElementById('copyBox');a.value=t;a.hidden=false;a.focus();a.select();}
+
+const wrap=document.getElementById('wrap'),cv=document.getElementById('c'),LB=document.getElementById('labels');
+let HH=500;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(33,1,0.1,300);let dist=36;
+function size(){HH=wrap.clientHeight||500;const w=wrap.clientWidth,h=HH;R.setSize(w,h,false);cv.style.width=w+'px';cv.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+S.add(new THREE.HemisphereLight(0xffffff,0x8d8a82,0.65));
+const dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(8,26,14);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});dl.shadow.bias=-0.0008;S.add(dl);
+const dl2=new THREE.DirectionalLight(0xdfe8ff,0.3);dl2.position.set(-18,10,-14);S.add(dl2);
+const root=new THREE.Group();root.position.y=-1.5;S.add(root);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.6,metalness:0.1},o));
+const METAL=o=>M(0xc9ced4,Object.assign({metalness:0.9,roughness:0.25},o||{}));
+function rboxGeo(w,h,d,r,bev){bev=Math.min(bev||0.05,h/2-0.001);r=Math.min(r,w/2-bev-0.001,d/2-bev-0.001);const W=w-2*bev,D=d-2*bev;const s=new THREE.Shape(),x=-W/2,y=-D/2;s.moveTo(x+r,y);s.lineTo(x+W-r,y);s.quadraticCurveTo(x+W,y,x+W,y+r);s.lineTo(x+W,y+D-r);s.quadraticCurveTo(x+W,y+D,x+W-r,y+D);s.lineTo(x+r,y+D);s.quadraticCurveTo(x,y+D,x,y+D-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(0.001,h-2*bev),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,bev,0);return g;}
+const BW=17,BD=16,BH=4.5,T=0.2,IX=BW/2-T,IZ=BD/2-T,F=T,TOPY=BH-T;
+const wallM=new THREE.MeshStandardMaterial({color:0xcfd8dc,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide,roughness:0.2});
+const edgeM=new THREE.LineBasicMaterial({color:0x6f7f88});
+function wall(w,h,d,x,y,z){const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,wallM);m.position.set(x,y,z);root.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),edgeM);e.position.copy(m.position);root.add(e);}
+const floor=new THREE.Mesh(new THREE.BoxGeometry(BW,T,BD),M(0xe3ddd3,{roughness:0.9}));floor.position.y=T/2;floor.receiveShadow=true;root.add(floor);
+const grid=new THREE.GridHelper(16,16,0xb7b0a4,0xd2ccc1);grid.position.y=T+0.005;grid.scale.set(BW/16*0.98,1,BD/16*0.98);root.add(grid);
+wall(BW,BH,T,0,BH/2,-BD/2);wall(BW,BH,T,0,BH/2,BD/2);wall(T,BH,BD,-BW/2,BH/2,0);wall(T,BH,BD,BW/2,BH/2,0);
+const ventM=new THREE.MeshBasicMaterial({color:0x37474f,side:THREE.DoubleSide});
+for(let i=0;i<7;i++){const v=new THREE.Mesh(rboxGeo(1.0,0.06,0.3,0.14,0.01),ventM);v.rotation.x=Math.PI/2;v.position.set(-6+i*1.45,3.1,-BD/2-0.12);root.add(v);}
+const portM=new THREE.MeshBasicMaterial({color:0x4fc3f7,side:THREE.DoubleSide});
+
+const labels=[];
+function addLabel(t,obj){const d=document.createElement('div');d.className='lbl';d.textContent=t;LB.appendChild(d);const l={o:obj,d};labels.push(l);return l;}
+function dispTex(txt){const c=document.createElement('canvas');c.width=192;c.height=80;const g=c.getContext('2d');g.fillStyle='#0a0a0a';g.fillRect(0,0,192,80);g.fillStyle='#38ff6e';g.font='bold 58px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,96,44);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
+
+const DEF=[
+{id:'phone',n:'S21 Ultra',w:16.5,h:0.9,d:7.6,x:0,z:-4.0,y:0,r:2},
+{id:'fan',n:'Quạt Ø6cm',w:6,h:1.5,d:6,x:-2.5,z:-4.1,y:1.25,r:0},
+{id:'hub',n:'Hub 13,5cm',w:13.5,h:1.2,d:3,x:-0.2,z:6.3,y:0,r:0},
+{id:'xl',n:'XL4015',w:5.4,h:1.1,d:2.6,x:2.1,z:3.1,y:0,r:0},
+{id:'fuse',n:'Cầu chì 5A',w:7.5,h:1.4,d:1.5,x:2.75,z:0.6,y:0,r:0},
+{id:'cap',n:'Tụ 2200µF',w:2.4,h:1.3,d:1.3,x:-2.05,z:2.15,y:0,r:0},
+{id:'diode',n:'2 diode',w:1.0,h:0.5,d:1.0,x:7.15,z:0.6,y:0,r:0},
+{id:'jack',n:'Cổng tròn 12V',w:1.5,h:1.2,d:1.2,x:IX-0.75,z:0.8,y:1.6,r:0,wallItem:true},
+{id:'pd',n:'USB-C PD',w:0.6,h:0.8,d:2.0,x:IX-0.3,z:2.6,y:0.3,r:0,wallItem:true},
+{id:'sw',n:'Công tắc',w:1.0,h:1.0,d:1.4,x:IX-0.5,z:4.3,y:1.4,r:0,wallItem:true}
+];
+let items=JSON.parse(JSON.stringify(DEF));
+const groups={};
+function buildItem(it){
+ const g=new THREE.Group();g.userData.id=it.id;root.add(g);
+ const add=(geo,mat,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);m.userData.id=it.id;m.castShadow=true;m.receiveShadow=true;g.add(m);return m;};
+ const B=(w,h,d,mat,x,y,z,o)=>add(new THREE.BoxGeometry(w,h,d),mat,x,y,z,o&&o.rx,o&&o.ry,o&&o.rz);
+ const RB=(w,h,d,r,mat,x,y,z,bev)=>add(rboxGeo(w,h,d,r,bev),mat,x,y,z);
+ const CY=(r,h,mat,x,y,z,rx,rz,seg)=>add(new THREE.CylinderGeometry(r,r,h,seg||24),mat,x,y,z,rx,0,rz);
+ if(it.id==='phone'){
+  g.userData.body=RB(16.5,0.9,7.6,0.95,M(0x2b2d31,{metalness:0.75,roughness:0.3}),0,0,0,0.12);
+  RB(15.9,0.05,7.0,0.75,M(0x3b3f45,{metalness:0.4,roughness:0.5}),0,0.86,0,0.01);
+  RB(4.8,0.06,6.6,0.3,M(0x1f5e3a,{roughness:0.5}),-5.5,0.9,0,0.01);
+  [[-4.4,-1.8,1.2,1.0],[-5.0,0.2,1.4,1.4],[-4.0,1.9,0.9,0.7],[-6.0,-2.6,0.8,0.6]].forEach(([x,z,w,d])=>B(w,0.12,d,M(0x1a1a1a,{roughness:0.4}),x,1.0,z));
+  B(1.6,0.08,1.6,METAL(),-5.9,1.0,-1.0);
+  RB(2.5,0.4,3.5,0.45,M(0x101010,{roughness:0.2,metalness:0.3}),-7.1,0.9,1.7,0.05);
+  [[-7.6,2.7],[-6.6,2.7],[-7.6,1.6],[-6.6,1.6],[-7.1,0.6]].forEach(([x,z])=>{CY(0.36,0.12,METAL(),x,1.33,z);CY(0.28,0.13,M(0x0a1a2a,{roughness:0.05,metalness:0.6}),x,1.34,z);});
+  const bay=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(8.2,0.01,6.4)),new THREE.LineDashedMaterial({color:0x9aa0a8,dashSize:0.3,gapSize:0.2}));bay.position.set(1.4,0.9,0);bay.computeLineDistances();g.add(bay);
+  RB(0.8,0.1,2.4,0.1,M(0x2e7d4f),-2.4,0.9,0,0.01);B(0.5,0.12,0.9,M(0xe0a030,{metalness:0.3}),-2.95,0.95,0);
+  RB(2.0,0.06,6.0,0.3,M(0x1f5e3a),7.1,0.88,0,0.01);
+  B(0.35,0.32,0.9,METAL(),8.2,0.45,0);B(0.1,0.12,0.6,M(0x111111),8.38,0.45,0);
+ }else if(it.id==='fan'){
+  const shell=add(new THREE.CylinderGeometry(3,3,1.5,48,1,true),M(0x232323,{side:THREE.DoubleSide,roughness:0.5}),0,0.75,0);
+  g.userData.body=shell;
+  add(new THREE.TorusGeometry(2.95,0.1,8,48),M(0x1a1a1a),0,1.5,0,Math.PI/2);add(new THREE.TorusGeometry(2.95,0.1,8,48),M(0x1a1a1a),0,0,0,Math.PI/2);
+  [1.0,1.8,2.5].forEach(r=>add(new THREE.TorusGeometry(r,0.04,6,48),M(0x2a2a2a),0,1.52,0,Math.PI/2));
+  for(let i=0;i<4;i++)B(5.9,0.05,0.08,M(0x2a2a2a),0,1.52,0,{ry:i*Math.PI/4});
+  CY(0.85,1.3,M(0x2e2e2e),0,0.75,0);CY(0.6,0.02,M(0xb0bec5,{metalness:0.5}),0,1.42,0);
+  const bl=new THREE.Group();bl.position.y=0.75;g.add(bl);g.userData.blades=bl;
+  for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const b=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.05,0.85),M(0x3a3a3a,{roughness:0.35}));b.position.set(Math.cos(a)*1.85,0,Math.sin(a)*1.85);b.rotation.set(0.45,-a,0.12);b.userData.id=it.id;b.castShadow=true;bl.add(b);}
+  [[2.1,2.1],[-2.1,2.1],[2.1,-2.1],[-2.1,-2.1]].forEach(([x,z])=>CY(0.13,0.4,METAL(),x,-0.2,z));
+ }else if(it.id==='hub'){
+  g.userData.body=RB(13.5,1.2,3,0.45,M(0x9aa3ad,{metalness:0.75,roughness:0.32}),0,0,0,0.12);
+  RB(13.2,0.02,2.7,0.35,M(0x8a939d,{metalness:0.7,roughness:0.4}),0,1.2,0,0.005);
+  const blk=M(0x0f0f0f,{roughness:0.5});const fz=1.51;
+  B(2.3,0.22,0.06,blk,-4.6,0.78,fz);B(1.2,0.14,0.06,blk,-5.15,0.42,fz);
+  B(1.25,0.52,0.06,blk,-1.6,0.6,fz);B(1.0,0.16,0.07,M(0x1e6fe0),-1.6,0.68,fz+0.01);
+  B(1.25,0.52,0.06,blk,-0.1,0.6,fz);B(1.0,0.16,0.07,M(0x222222),-0.1,0.68,fz+0.01);
+  B(1.45,0.5,0.06,blk,1.45,0.62,fz);B(1.2,0.12,0.07,M(0xd4af37,{metalness:0.8}),1.45,0.6,fz+0.01);
+  [2.9,4.1].forEach(x=>{add(rboxGeo(0.85,0.06,0.3,0.14,0.01),blk,x,0.6,fz,Math.PI/2);});
+  CY(0.05,0.05,M(0x4fc3f7,{emissive:0x4fc3f7,emissiveIntensity:1}),5.2,0.6,fz,Math.PI/2);
+  B(0.06,0.95,1.25,blk,6.76,0.6,0);B(0.07,0.1,0.8,M(0xd4af37,{metalness:0.8}),6.77,0.95,0);
+  CY(0.28,0.6,M(0x2a2a2a),-7.0,0.6,0,0,Math.PI/2);
+ }else if(it.id==='xl'){
+  g.userData.body=RB(5.4,0.16,2.6,0.15,M(0x1d4fa0,{roughness:0.55}),0,0,0,0.02);
+  [[-2.55,-0.95],[2.55,-0.95],[-2.55,0.95],[2.55,0.95]].forEach(([x,z])=>add(new THREE.RingGeometry(0.08,0.14,16),METAL(),x,0.17,z,-Math.PI/2));
+  const term=(x)=>{B(0.65,0.75,2.1,M(0x1f7a46,{roughness:0.5}),x,0.53,0);[-0.5,0.5].forEach(z=>{CY(0.2,0.1,METAL(),x,0.95,z);B(0.3,0.03,0.05,M(0x444444),x,1.0,z);});};
+  term(2.35);term(-2.35);
+  B(1.7,0.4,1.0,M(0x0a0a0a),-0.6,0.36,-0.45);
+  add(new THREE.PlaneGeometry(1.5,0.62),new THREE.MeshBasicMaterial({map:dispTex('4.10')}),-0.6,0.57,-0.45,-Math.PI/2);
+  add(new THREE.TorusGeometry(0.42,0.2,12,28),M(0xb87333,{metalness:0.8,roughness:0.35}),0.9,0.38,0.55,Math.PI/2);
+  CY(0.25,0.3,M(0x1a1a1a),0.9,0.33,0.55);
+  [[-1.5,0.75],[1.75,-0.6]].forEach(([x,z])=>{CY(0.3,0.75,M(0x1a1a1a,{roughness:0.3}),x,0.53,z);CY(0.3,0.02,METAL(),x,0.91,z);});
+  B(0.55,0.5,0.55,M(0x2563c9),0.6,0.41,-0.7);CY(0.14,0.08,M(0xd4af37,{metalness:0.8}),0.6,0.7,-0.7);
+  B(0.8,0.2,0.7,M(0x111111),-0.4,0.26,0.75);for(let i=0;i<4;i++)B(0.06,0.35,0.7,METAL({roughness:0.4}),-0.7+i*0.2,0.5,0.75);
+  B(0.3,0.15,0.3,M(0x222222),-1.6,0.25,-0.75);CY(0.08,0.1,M(0x111111),-1.6,0.37,-0.75);
+ }else if(it.id==='fuse'){
+  g.userData.body=RB(7.5,0.7,1.5,0.35,M(0x161616,{roughness:0.45}),0,0,0,0.08);
+  RB(7.3,0.7,1.4,0.35,M(0x1d1d1d,{roughness:0.45,transparent:true,opacity:0.55}),0,0.7,0,0.08);
+  CY(0.3,3,M(0xdff3ff,{transparent:true,opacity:0.6,roughness:0.05}),0,0.75,0,0,Math.PI/2);
+  [-1.5,1.5].forEach(x=>CY(0.32,0.45,M(0xc9a227,{metalness:0.9,roughness:0.3}),x,0.75,0,0,Math.PI/2));
+  CY(0.02,2.6,METAL(),0,0.75,0,0,Math.PI/2,6);
+  [-3.4,3.4].forEach(x=>CY(0.22,0.6,M(0x161616),x,0.7,0,0,Math.PI/2));
+ }else if(it.id==='cap'){
+  g.userData.body=CY(0.65,2.3,M(0x1a1f6b,{roughness:0.35}),0,0.65,0,0,Math.PI/2,32);
+  add(new THREE.CylinderGeometry(0.651,0.651,2.2,32,1,true,-0.35,0.7),M(0xd9dde3),0,0.65,0,0,0,Math.PI/2);
+  CY(0.6,0.04,METAL(),-1.16,0.65,0,0,Math.PI/2);
+  [-0.25,0.25].forEach(z=>CY(0.03,0.35,METAL(),1.3,0.65,z,0,Math.PI/2,6));
+ }else if(it.id==='diode'){
+  g.userData.body=B(1.0,0.5,1.0,M(0,{transparent:true,opacity:0.0}),0,0.25,0);
+  [-0.25,0.25].forEach(z=>{CY(0.18,0.6,M(0x111111,{roughness:0.3}),0,0.25,z,0,Math.PI/2);CY(0.185,0.1,M(0xdddddd),-0.2,0.25,z,0,Math.PI/2);CY(0.025,1.0,METAL(),0,0.25,z,0,Math.PI/2,6);});
+ }else if(it.id==='jack'){
+  g.userData.body=CY(0.45,1.2,M(0x1a1a1a,{roughness:0.4}),-0.1,0.6,0,0,Math.PI/2);
+  CY(0.55,0.15,METAL(),0.62,0.6,0,0,Math.PI/2);[-0.15,0.15].forEach(z=>B(0.3,0.06,0.12,M(0xd4af37,{metalness:0.8}),-0.85,0.55,z));
+ }else if(it.id==='pd'){
+  g.userData.body=RB(0.12,0.9,2.0,0.1,M(0x5b3fb5,{roughness:0.5}),-0.1,0,0,0.01);
+  RB(0.45,0.32,0.9,0.12,METAL(),0.15,0.3,0,0.03);B(0.1,0.25,0.4,M(0x111111),-0.2,0.5,0.4);
+ }else if(it.id==='sw'){
+  g.userData.body=RB(1.0,1.0,1.4,0.12,M(0x1a1a1a,{roughness:0.45}),0,0,0,0.04);
+  B(0.25,0.75,0.95,M(0xc62828,{roughness:0.35}),0.55,0.5,0,{rz:0.18});
+ }
+ g.userData.label=addLabel(it.n,g);groups[it.id]=g;
+}
+items.forEach(buildItem);
+const byId=id=>items.find(i=>i.id===id);
+function ext(it){return it.r%2?[it.d/2,it.w/2]:[it.w/2,it.d/2];}
+function lp(it,lx,ly,lz){const v=new THREE.Vector3(lx,ly,lz).applyAxisAngle(new THREE.Vector3(0,1,0),it.r*Math.PI/2);return [it.x+v.x,F+it.y+v.y,it.z+v.z];}
+const TP={'jack+':it=>lp(it,-0.85,0.5,-0.15),'jack-':it=>lp(it,-0.85,0.5,0.15),'pd+':it=>lp(it,-0.2,0.5,-0.4),'pd-':it=>lp(it,-0.2,0.5,0.4),'sw1':it=>lp(it,-0.5,0.5,-0.35),'sw2':it=>lp(it,-0.5,0.5,0.35),'dA1':it=>lp(it,0.5,0.25,-0.25),'dA2':it=>lp(it,0.5,0.25,0.25),'dK':it=>lp(it,-0.5,0.25,0),'fuseR':it=>lp(it,3.7,0.7,0),'fuseL':it=>lp(it,-3.7,0.7,0),'in+':it=>lp(it,2.35,0.95,-0.5),'in-':it=>lp(it,2.35,0.95,0.5),'out+':it=>lp(it,-2.35,0.95,-0.5),'out-':it=>lp(it,-2.35,0.95,0.5),'cap+':it=>lp(it,1.45,0.65,-0.25),'cap-':it=>lp(it,1.45,0.65,0.25),'bat+':it=>lp(it,-2.4,1.0,-0.3),'bat-':it=>lp(it,-2.4,1.0,0.3),'fan+':it=>lp(it,-0.3,0.4,2.95),'fan-':it=>lp(it,0.3,0.4,2.95),'hubE':it=>lp(it,-7.3,0.6,0),'port':it=>lp(it,8.4,0.45,0)};
+const P=(id,t)=>TP[t](byId(id));
+const RED=0xc62828,BLK=0x1b1b1b,GRY=0x4a4a4a;
+const CON=[['jack','jack+','diode','dA1',RED],['pd','pd+','diode','dA2',RED],['diode','dK','sw','sw1',RED],['sw','sw2','fuse','fuseR',RED],['fuse','fuseL','xl','in+',RED],['jack','jack-','xl','in-',BLK],['pd','pd-','xl','in-',BLK],['xl','out+','cap','cap+',RED],['xl','out-','cap','cap-',BLK],['cap','cap+','phone','bat+',RED],['cap','cap-','phone','bat-',BLK],['xl','out+','fan','fan+',RED],['xl','out-','fan','fan-',BLK],['hub','hubE','phone','port',GRY]];
+const wireG=new THREE.Group(),portG=new THREE.Group();root.add(wireG);root.add(portG);
+const wmat={};[RED,BLK,GRY].forEach(c=>wmat[c]=M(c,{roughness:0.3,metalness:0.05}));
+function arc(a,b){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const m=A.clone().lerp(B,0.5);const L=A.distanceTo(B);m.y=Math.min(TOPY-0.3,Math.max(A.y,B.y)+Math.min(1.2,0.15*L+0.3));const q1=A.clone().lerp(m,0.5);q1.y=m.y*0.85+A.y*0.15;const q2=B.clone().lerp(m,0.5);q2.y=m.y*0.85+B.y*0.15;return [A,q1,m,q2,B];}
+let wireLen=0,hubLen=0;
+function rebuildWires(){wireG.children.slice().forEach(c=>{c.geometry.dispose();wireG.remove(c);});wireLen=0;hubLen=0;
+ CON.forEach(([a,ta,b,tb,c])=>{const A=P(a,ta),Bp=P(b,tb);const pts=c===GRY?[new THREE.Vector3(...A),new THREE.Vector3(A[0]-0.6,A[1],A[2]),new THREE.Vector3((A[0]+Bp[0])/2-0.3,A[1],(A[2]+Bp[2])/2),new THREE.Vector3(...Bp)]:arc(A,Bp);const cu=new THREE.CatmullRomCurve3(pts);const len=cu.getLength();if(c===GRY)hubLen=len;else wireLen+=len;const m=new THREE.Mesh(new THREE.TubeGeometry(cu,48,c===GRY?0.14:0.075,10,false),wmat[c]);m.castShadow=true;wireG.add(m);});}
+function rebuildPorts(){portG.children.slice().forEach(c=>{c.geometry.dispose();portG.remove(c);});
+ const pl=(w,h,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),portM);m.position.set(x,y,z);m.rotation.y=ry;portG.add(m);};
+ const j=byId('jack');const ring=new THREE.Mesh(new THREE.RingGeometry(0.45,0.6,28),portM);ring.position.set(BW/2+0.11,F+j.y+0.6,j.z);ring.rotation.y=Math.PI/2;portG.add(ring);
+ const p=byId('pd');pl(1.0,0.45,BW/2+0.11,F+p.y+0.45,p.z,Math.PI/2);
+ const s=byId('sw');pl(1.5,1.1,BW/2+0.11,F+s.y+0.5,s.z,Math.PI/2);
+ const h=byId('hub');if(h.r===0&&h.z+1.5>IZ-0.4)pl(12.4,0.75,h.x-0.2,F+h.y+0.6,BD/2+0.11,0);
+ const pp=P('phone','port');if(pp[0]<-IX+0.6)pl(1.4,0.85,-BW/2-0.11,pp[1],pp[2],Math.PI/2);}
+function check(){const bad=new Set(),msgs=[];
+ items.forEach(it=>{const [hx,hz]=ext(it);if(it.x-hx<-IX-0.01||it.x+hx>IX+0.01||it.z-hz<-IZ-0.01||it.z+hz>IZ+0.01||F+it.y+it.h>TOPY+0.01){bad.add(it.id);msgs.push(it.n+' lọt ra ngoài hộp hoặc quá cao');}});
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];const [ax,az]=ext(a),[bx,bz]=ext(b);if(Math.abs(a.x-b.x)<ax+bx-0.02&&Math.abs(a.z-b.z)<az+bz-0.02&&a.y<b.y+b.h-0.02&&b.y<a.y+a.h-0.02){bad.add(a.id);bad.add(b.id);msgs.push(a.n+' chồng lên '+b.n);}}
+ return {bad,msgs};}
+let sel=null;
+function refresh(){
+ items.forEach(it=>{const g=groups[it.id];g.position.set(it.x,F+it.y,it.z);g.rotation.y=it.r*Math.PI/2;});
+ rebuildWires();rebuildPorts();
+ const {bad,msgs}=check();
+ items.forEach(it=>{const g=groups[it.id];g.userData.label.d.className='lbl'+(bad.has(it.id)?' bad':(sel===it.id?' sel':''));const b=g.userData.body;if(b&&b.material&&b.material.emissive){b.material.emissive.setHex(bad.has(it.id)?0x7a0000:(sel===it.id?0x0b3d91:0));b.material.emissiveIntensity=(bad.has(it.id)||sel===it.id)?0.45:0;}});
+ if(hubLen>15)msgs.push('dây hub cần khoảng '+hubLen.toFixed(1)+' cm, dài hơn dây hub thường có (10–15 cm)');
+ const chk=document.getElementById('chk');chk.textContent='';
+ const a=document.createElement('div');a.append('Tổng dây đỏ + đen khoảng ');const b1=document.createElement('b');b1.textContent=Math.round(wireLen)+' cm';a.append(b1,' (mỗi màu khoảng '+Math.round(wireLen/2)+' cm). Dây hub tới máy khoảng ');const b2=document.createElement('b');b2.textContent=hubLen.toFixed(1)+' cm';a.append(b2,'.');chk.appendChild(a);
+ const c=document.createElement('div');if(msgs.length){c.className='err';c.textContent='Cần sửa: '+msgs.join('; ')+'.';}else{c.className='ok';c.textContent='Mọi thứ nằm gọn trong hộp, không chồng lên nhau.';}chk.appendChild(c);
+ const it=sel&&byId(sel);['bUp','bDn'].forEach(i=>document.getElementById(i).disabled=!sel);document.getElementById('bRot').disabled=!sel||!!(it&&it.wallItem);
+ const se=document.getElementById('sel');se.textContent='';
+ if(it){const [hx,hz]=ext(it);const bb=document.createElement('b');bb.textContent=it.n;se.append(bb,' · '+it.w+' × '+it.d+' × '+it.h+' cm · cách vách trái '+(it.x-hx+IX).toFixed(1)+' cm, cách vách sau '+(it.z-hz+IZ).toFixed(1)+' cm, cao từ đáy '+it.y.toFixed(2)+' cm'+(it.wallItem?' · gắn trên vách phải, chỉ kéo dọc vách':''));}
+ else se.textContent='Bấm giữ một linh kiện rồi kéo để di chuyển, dây tự nối lại. Kéo chỗ trống để xoay góc nhìn.';
+}
+let rx=0.62,ry=-0.55,tg=null,mode=null,px=0,py=0,off=null,pend=false;
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function setNdc(e){const r=wrap.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);}
+function hitY(yv){root.updateMatrixWorld();const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();const r2=ray.ray.clone().applyMatrix4(inv);const p=new THREE.Vector3();return r2.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-yv),p)?p:null;}
+wrap.addEventListener('pointerdown',e=>{setNdc(e);wrap.setPointerCapture(e.pointerId);const hs=ray.intersectObjects(Object.values(groups),true);const h=hs.find(x=>x.object.userData.id);if(h){sel=h.object.userData.id;const it=byId(sel);const p=hitY(F+it.y);mode='drag';off=p?{x:it.x-p.x,z:it.z-p.z}:{x:0,z:0};}else{mode='orbit';px=e.clientX;py=e.clientY;tg=null;}refresh();});
+wrap.addEventListener('pointermove',e=>{if(!mode)return;if(mode==='orbit'){ry+=(e.clientX-px)*0.008;rx+=(e.clientY-py)*0.006;rx=Math.max(-0.2,Math.min(1.55,rx));px=e.clientX;py=e.clientY;return;}setNdc(e);const it=byId(sel);const p=hitY(F+it.y);if(!p)return;const sn=v=>Math.round(v*4)/4;if(!it.wallItem)it.x=sn(p.x+off.x);it.z=sn(p.z+off.z);if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;refresh();});}});
+wrap.addEventListener('pointerup',()=>{mode=null;});
+document.getElementById('bRot').onclick=()=>{const it=byId(sel);if(!it||it.wallItem)return;it.r=(it.r+1)%4;refresh();};
+document.getElementById('bUp').onclick=()=>{const it=byId(sel);if(!it)return;it.y=Math.round((it.y+0.25)*4)/4;refresh();};
+document.getElementById('bDn').onclick=()=>{const it=byId(sel);if(!it)return;it.y=Math.max(0,Math.round((it.y-0.25)*4)/4);refresh();};
+const views={vTop:{rx:1.55,ry:0,d:36},vIso:{rx:0.62,ry:-0.55,d:36},vWall:{rx:0.3,ry:-1.4,d:26}};
+Object.keys(views).forEach(id=>document.getElementById(id).onclick=()=>{tg=views[id];Object.keys(views).forEach(k=>document.getElementById(k).classList.toggle('on',k===id));});
+const lb=document.getElementById('bLbl');lb.onclick=()=>{lb.classList.toggle('on');LB.style.display=lb.classList.contains('on')?'':'none';};
+document.getElementById('bIn').onclick=()=>dist=Math.max(12,dist-4);
+document.getElementById('bOut').onclick=()=>dist=Math.min(70,dist+4);
+document.getElementById('bReset').onclick=()=>{items.forEach(it=>Object.assign(it,DEF.find(d=>d.id===it.id)));sel=null;refresh();};
+const bSend=document.getElementById('bSend');
+bSend.onclick=()=>{const {msgs}=check();const lines=items.map(it=>{const [hx,hz]=ext(it);return '- '+it.n+': cách vách trái '+(it.x-hx+IX).toFixed(1)+'cm, cách vách sau '+(it.z-hz+IZ).toFixed(1)+'cm, cao từ đáy '+it.y.toFixed(2)+'cm, xoay '+(it.r*90)+'°';});const txt='Bố trí trong hộp 17×16×4,5cm:\n'+lines.join('\n')+'\nTổng dây đỏ+đen khoảng '+Math.round(wireLen)+'cm, dây hub '+hubLen.toFixed(1)+'cm.'+(msgs.length?'\nĐang báo lỗi: '+msgs.join('; '):'');
+ const done=()=>{bSend.textContent='Đã chép';setTimeout(()=>bSend.textContent='Sao chép bố trí',1500);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{showCopy(txt);});}else{showCopy(txt);}};
+refresh();
+const v3=new THREE.Vector3();
+function loop(){
+ if(tg){rx+=(tg.rx-rx)*0.12;ry+=(tg.ry-ry)*0.12;dist+=(tg.d-dist)*0.12;if(Math.abs(tg.rx-rx)<0.003&&Math.abs(tg.ry-ry)<0.003)tg=null;}
+ const bl=groups.fan.userData.blades;if(bl)bl.rotation.y+=0.22;
+ root.rotation.set(rx,ry,0);cam.position.set(0,3,dist);cam.lookAt(0,0,0);R.render(S,cam);
+ const w=wrap.clientWidth,h=HH;
+ labels.forEach(({o,d})=>{o.getWorldPosition(v3);v3.y+=0.8;v3.project(cam);if(v3.z>1){d.style.display='none';return;}d.style.display='';d.style.left=((v3.x+1)/2*w)+'px';d.style.top=((1-v3.y)/2*h)+'px';});
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body></html>
