@@ -121,6 +121,8 @@ pre{background:var(--surface-0);border-radius:10px;padding:12px;overflow-x:auto;
 <rect x="345" y="362" width="56" height="24" rx="2" fill="#111"/>
 <text class="ts" x="373" y="378" text-anchor="middle" style="fill:#3cff7a">4.10</text>
 <text class="ts" x="378" y="415" text-anchor="middle" style="fill:#ffffff">XL4015</text>
+<text class="ts" x="330" y="402" text-anchor="middle" style="fill:#ffeb3b">OUT</text>
+<text class="ts" x="425" y="402" text-anchor="middle" style="fill:#ffeb3b">IN</text>
 <rect x="518" y="304" width="24" height="8" fill="#111"/><rect x="520" y="304" width="4" height="8" fill="#ddd"/>
 <rect x="518" y="322" width="24" height="8" fill="#111"/><rect x="520" y="322" width="4" height="8" fill="#ddd"/>
 <rect x="548" y="312" width="20" height="24" rx="3" fill="#333" stroke="#888" stroke-width="1" stroke-dasharray="3 2"/>
@@ -180,6 +182,7 @@ Nút nguồn trong máy (chân 1–2 và chân 3–4) ──► 2 dây mảnh �
 <ol>
 <li>Dây − của cổng tròn và cổng USB-C nối chung, đi thẳng vào IN− của XL4015.</li>
 <li>Vạch trên thân diode quay về phía công tắc. Sọc trắng trên tụ là chân −.</li>
+<li>XL4015: cụm ốc phía cuộn dây đồng là IN (điện vào từ cầu chì), cụm ốc phía màn hình là OUT (4,1V ra điện thoại và quạt). Trên mạch thật, đọc chữ IN+/IN− và OUT+/OUT− in cạnh cụm ốc để chắc chắn.</li>
 <li>Chỉnh XL4015 ra đúng 4,1V bằng đồng hồ VOM trước khi nối vào điện thoại. Đo lại cực + và − tại đầu dây.</li>
 <li>Hub cắm vào điện thoại qua đầu USB-C bẻ góc 90°. Dây hub chạy trong rãnh khoét dọc vách trái.</li>
 <li>Nút nguồn ngoài: 1 dây mảnh hàn vào nhóm chân 1–2, 1 dây vào nhóm chân 3–4 của nút nguồn trên cáp P02. Hai dây không có cực, không nối vào nguồn điện nào. Dùng nút nhấn nhả, không dùng công tắc gạt.</li>
@@ -320,6 +323,7 @@ function buildItem(it){
   [-0.2,0.2].forEach(x=>B(0.1,0.1,0.25,M(0xd4af37,{metalness:0.8}),x,0.5,0.4));
  }
  g.userData.label=addLabel(it.n,g);groups[it.id]=g;
+ if(it.id==='xl'){[[2.35,'IN + / − (điện vào, từ cầu chì)'],[-2.35,'OUT + / − (4,1V ra máy và quạt)']].forEach(([x,t])=>{const o=new THREE.Object3D();o.position.set(x,0.6,1.3);g.add(o);addLabel(t,o);});}
 }
 items.forEach(buildItem);
 const byId=id=>items.find(i=>i.id===id);
