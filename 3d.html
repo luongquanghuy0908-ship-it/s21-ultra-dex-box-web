@@ -64,7 +64,7 @@ pre{background:var(--surface-0);border-radius:10px;padding:12px;overflow-x:auto;
 <button id="bSend">Sao chép bố trí</button>
 </div>
 <textarea id="copyBox" hidden readonly aria-label="Bố trí để sao chép"></textarea>
-<div class="leg"><span><i style="background:#d32f2f"></i>Dây +</span><span><i style="background:#1b1b1b;outline:1px solid #888"></i>Dây −</span><span><i style="background:#555"></i>Dây hub</span><span><i style="background:#4fc3f7"></i>Cổng, khe trên vách</span></div>
+<div class="leg"><span><i style="background:#d32f2f"></i>Dây +</span><span><i style="background:#1b1b1b;outline:1px solid #888"></i>Dây −</span><span><i style="background:#555"></i>Dây hub</span><span><i style="background:#fbc02d"></i>Dây nút nguồn (2 sợi mảnh)</span><span><i style="background:#4fc3f7"></i>Cổng, khe trên vách</span></div>
 <div class="info" id="sel"></div>
 <div class="info" id="chk"></div>
 </section>
@@ -80,7 +80,11 @@ pre{background:var(--surface-0);border-radius:10px;padding:12px;overflow-x:auto;
 <line x1="34" y1="60" x2="46" y2="60" stroke="var(--t)" stroke-width="0.8"/><line x1="34" y1="540" x2="46" y2="540" stroke="var(--t)" stroke-width="0.8"/>
 <text class="th" x="34" y="300" text-anchor="end">16</text><text class="ts" x="34" y="316" text-anchor="end">cm</text>
 <rect x="60" y="60" width="510" height="480" fill="none" stroke="var(--t)" stroke-width="2.5"/>
-<g fill="var(--t)" opacity="0.5"><rect x="120" y="56" width="26" height="6"/><rect x="170" y="56" width="26" height="6"/><rect x="220" y="56" width="26" height="6"/><rect x="270" y="56" width="26" height="6"/><rect x="320" y="56" width="26" height="6"/></g>
+<g fill="var(--t)" opacity="0.5"><rect x="120" y="56" width="26" height="6"/><rect x="170" y="56" width="26" height="6"/><rect x="220" y="56" width="26" height="6"/><rect x="270" y="56" width="26" height="6"/></g>
+<rect x="368" y="50" width="14" height="12" rx="3" fill="#e53935" stroke="#4fc3f7" stroke-width="2"/>
+<path d="M318 70 L340 66 L368 58" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M314 74 L342 70 L370 60" fill="none" stroke="#fbc02d" stroke-width="2"/>
+<rect x="310" y="63" width="22" height="5" fill="#ff9800"/>
+<text class="ts" x="390" y="52">Nút nguồn ngoài (vách sau)</text>
 <rect x="63" y="63" width="495" height="228" rx="18" fill="#1c1c1e"/>
 <rect x="405" y="70" width="146" height="214" rx="6" fill="#1f5e3a" opacity="0.85"/>
 <rect x="66" y="70" width="74" height="214" rx="6" fill="#1f5e3a" opacity="0.85"/>
@@ -157,6 +161,7 @@ pre{background:var(--surface-0);border-radius:10px;padding:12px;overflow-x:auto;
 <line x1="150" y1="590" x2="178" y2="590" stroke="#9a9a9a" stroke-width="5"/><line x1="150" y1="590" x2="178" y2="590" stroke="#222" stroke-width="3"/><text class="ts" x="184" y="594">Dây −</text>
 <line x1="240" y1="590" x2="268" y2="590" stroke="#555" stroke-width="6"/><text class="ts" x="274" y="594">Dây hub</text>
 <rect x="340" y="585" width="22" height="10" fill="#4fc3f7"/><text class="ts" x="368" y="594">Cổng, khe khoét trên vách</text>
+<line x1="540" y1="590" x2="568" y2="590" stroke="#fbc02d" stroke-width="2"/><text class="ts" x="574" y="594">Dây nút nguồn</text>
 <text class="ts" x="60" y="620">Dây hub chạy trong rãnh khoét dọc vách trái tới đầu USB-C bẻ góc. Diode đặt sát bên trái cổng tròn.</text>
 <text class="ts" x="60" y="638">Tỉ lệ: 1 cm = 30 điểm ảnh. Nhìn từ trên xuống, đã bỏ nắp.</text>
 </svg>
@@ -169,12 +174,16 @@ pre{background:var(--surface-0);border-radius:10px;padding:12px;overflow-x:auto;
 Cổng USB-C ──► Mạch PD 9V ──► Diode 2 ──┘
 
 XL4015 OUT 4,1V ──► Tụ 2200µF ──► Mạch bảo vệ pin cũ ──► S21 Ultra
-               └──► Quạt Ø6cm (đỏ vào OUT+, đen vào OUT−)</pre>
+               └──► Quạt Ø6cm (đỏ vào OUT+, đen vào OUT−)
+
+Nút nguồn trong máy (chân 1–2 và chân 3–4) ──► 2 dây mảnh ──► Nút nhấn nhả trên vách sau</pre>
 <ol>
 <li>Dây − của cổng tròn và cổng USB-C nối chung, đi thẳng vào IN− của XL4015.</li>
 <li>Vạch trên thân diode quay về phía công tắc. Sọc trắng trên tụ là chân −.</li>
 <li>Chỉnh XL4015 ra đúng 4,1V bằng đồng hồ VOM trước khi nối vào điện thoại. Đo lại cực + và − tại đầu dây.</li>
 <li>Hub cắm vào điện thoại qua đầu USB-C bẻ góc 90°. Dây hub chạy trong rãnh khoét dọc vách trái.</li>
+<li>Nút nguồn ngoài: 1 dây mảnh hàn vào nhóm chân 1–2, 1 dây vào nhóm chân 3–4 của nút nguồn trên cáp P02. Hai dây không có cực, không nối vào nguồn điện nào. Dùng nút nhấn nhả, không dùng công tắc gạt.</li>
+<li>Cấp điện xong máy chưa tự bật: giữ nút nguồn ngoài khoảng 3 giây. Máy chạy rồi thì để luôn, chỉ bật lại khi mất điện.</li>
 </ol>
 <p class="sub">Kích thước hub (khoảng 13–13,5 cm) và độ dày quạt (giả sử 1,5 cm) là ước tính. Đo hàng thật trước khi khoét hộp.</p>
 </section>
@@ -221,7 +230,8 @@ const DEF=[
 {id:'diode',n:'2 diode',w:1.0,h:0.5,d:1.0,x:7.15,z:0.6,y:0,r:0},
 {id:'jack',n:'Cổng tròn 12V',w:1.5,h:1.2,d:1.2,x:IX-0.75,z:0.8,y:1.6,r:0,wallItem:true},
 {id:'pd',n:'USB-C PD',w:0.6,h:0.8,d:2.0,x:IX-0.3,z:2.6,y:0.3,r:0,wallItem:true},
-{id:'sw',n:'Công tắc',w:1.0,h:1.0,d:1.4,x:IX-0.5,z:4.3,y:1.4,r:0,wallItem:true}
+{id:'sw',n:'Công tắc',w:1.0,h:1.0,d:1.4,x:IX-0.5,z:4.3,y:1.4,r:0,wallItem:true},
+{id:'pbtn',n:'Nút nguồn ngoài',w:1.2,h:1.0,d:0.6,x:2.0,z:-IZ+0.3,y:1.6,r:0,wallItem:true,wall:'back'}
 ];
 let items=JSON.parse(JSON.stringify(DEF));
 const groups={};
@@ -242,6 +252,7 @@ function buildItem(it){
   const bay=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(8.2,0.01,6.4)),new THREE.LineDashedMaterial({color:0x9aa0a8,dashSize:0.3,gapSize:0.2}));bay.position.set(1.4,0.9,0);bay.computeLineDistances();g.add(bay);
   RB(0.8,0.1,2.4,0.1,M(0x2e7d4f),-2.4,0.9,0,0.01);B(0.5,0.12,0.9,M(0xe0a030,{metalness:0.3}),-2.95,0.95,0);
   RB(2.0,0.06,6.0,0.3,M(0x1f5e3a),7.1,0.88,0,0.01);
+  B(1.1,0.3,0.08,M(0xff9800,{emissive:0xff9800,emissiveIntensity:0.6}),-0.25,0.45,3.82);
   B(0.35,0.32,0.9,METAL(),8.2,0.45,0);B(0.1,0.12,0.6,M(0x111111),8.38,0.45,0);
  }else if(it.id==='fan'){
   const shell=add(new THREE.CylinderGeometry(3,3,1.5,48,1,true),M(0x232323,{side:THREE.DoubleSide,roughness:0.5}),0,0.75,0);
@@ -302,6 +313,11 @@ function buildItem(it){
  }else if(it.id==='sw'){
   g.userData.body=RB(1.0,1.0,1.4,0.12,M(0x1a1a1a,{roughness:0.45}),0,0,0,0.04);
   B(0.25,0.75,0.95,M(0xc62828,{roughness:0.35}),0.55,0.5,0,{rz:0.18});
+ }else if(it.id==='pbtn'){
+  g.userData.body=CY(0.4,0.6,M(0x1a1a1a,{roughness:0.45}),0,0.5,0,Math.PI/2);
+  CY(0.5,0.08,METAL(),0,0.5,-0.32,Math.PI/2);
+  CY(0.3,0.25,M(0xe53935,{roughness:0.35,emissive:0xe53935,emissiveIntensity:0.15}),0,0.5,-0.5,Math.PI/2);
+  [-0.2,0.2].forEach(x=>B(0.1,0.1,0.25,M(0xd4af37,{metalness:0.8}),x,0.5,0.4));
  }
  g.userData.label=addLabel(it.n,g);groups[it.id]=g;
 }
@@ -309,23 +325,24 @@ items.forEach(buildItem);
 const byId=id=>items.find(i=>i.id===id);
 function ext(it){return it.r%2?[it.d/2,it.w/2]:[it.w/2,it.d/2];}
 function lp(it,lx,ly,lz){const v=new THREE.Vector3(lx,ly,lz).applyAxisAngle(new THREE.Vector3(0,1,0),it.r*Math.PI/2);return [it.x+v.x,F+it.y+v.y,it.z+v.z];}
-const TP={'jack+':it=>lp(it,-0.85,0.5,-0.15),'jack-':it=>lp(it,-0.85,0.5,0.15),'pd+':it=>lp(it,-0.2,0.5,-0.4),'pd-':it=>lp(it,-0.2,0.5,0.4),'sw1':it=>lp(it,-0.5,0.5,-0.35),'sw2':it=>lp(it,-0.5,0.5,0.35),'dA1':it=>lp(it,0.5,0.25,-0.25),'dA2':it=>lp(it,0.5,0.25,0.25),'dK':it=>lp(it,-0.5,0.25,0),'fuseR':it=>lp(it,3.7,0.7,0),'fuseL':it=>lp(it,-3.7,0.7,0),'in+':it=>lp(it,2.35,0.95,-0.5),'in-':it=>lp(it,2.35,0.95,0.5),'out+':it=>lp(it,-2.35,0.95,-0.5),'out-':it=>lp(it,-2.35,0.95,0.5),'cap+':it=>lp(it,1.45,0.65,-0.25),'cap-':it=>lp(it,1.45,0.65,0.25),'bat+':it=>lp(it,-2.4,1.0,-0.3),'bat-':it=>lp(it,-2.4,1.0,0.3),'fan+':it=>lp(it,-0.3,0.4,2.95),'fan-':it=>lp(it,0.3,0.4,2.95),'hubE':it=>lp(it,-7.3,0.6,0),'port':it=>lp(it,8.4,0.45,0)};
+const TP={'jack+':it=>lp(it,-0.85,0.5,-0.15),'jack-':it=>lp(it,-0.85,0.5,0.15),'pd+':it=>lp(it,-0.2,0.5,-0.4),'pd-':it=>lp(it,-0.2,0.5,0.4),'sw1':it=>lp(it,-0.5,0.5,-0.35),'sw2':it=>lp(it,-0.5,0.5,0.35),'dA1':it=>lp(it,0.5,0.25,-0.25),'dA2':it=>lp(it,0.5,0.25,0.25),'dK':it=>lp(it,-0.5,0.25,0),'fuseR':it=>lp(it,3.7,0.7,0),'fuseL':it=>lp(it,-3.7,0.7,0),'in+':it=>lp(it,2.35,0.95,-0.5),'in-':it=>lp(it,2.35,0.95,0.5),'out+':it=>lp(it,-2.35,0.95,-0.5),'out-':it=>lp(it,-2.35,0.95,0.5),'cap+':it=>lp(it,1.45,0.65,-0.25),'cap-':it=>lp(it,1.45,0.65,0.25),'bat+':it=>lp(it,-2.4,1.0,-0.3),'bat-':it=>lp(it,-2.4,1.0,0.3),'fan+':it=>lp(it,-0.3,0.4,2.95),'fan-':it=>lp(it,0.3,0.4,2.95),'hubE':it=>lp(it,-7.3,0.6,0),'port':it=>lp(it,8.4,0.45,0),'pk1':it=>lp(it,-0.1,0.55,3.7),'pk2':it=>lp(it,-0.4,0.55,3.7),'pb1':it=>lp(it,-0.2,0.5,0.5),'pb2':it=>lp(it,0.2,0.5,0.5)};
 const P=(id,t)=>TP[t](byId(id));
-const RED=0xc62828,BLK=0x1b1b1b,GRY=0x4a4a4a;
-const CON=[['jack','jack+','diode','dA1',RED],['pd','pd+','diode','dA2',RED],['diode','dK','sw','sw1',RED],['sw','sw2','fuse','fuseR',RED],['fuse','fuseL','xl','in+',RED],['jack','jack-','xl','in-',BLK],['pd','pd-','xl','in-',BLK],['xl','out+','cap','cap+',RED],['xl','out-','cap','cap-',BLK],['cap','cap+','phone','bat+',RED],['cap','cap-','phone','bat-',BLK],['xl','out+','fan','fan+',RED],['xl','out-','fan','fan-',BLK],['hub','hubE','phone','port',GRY]];
+const RED=0xc62828,BLK=0x1b1b1b,GRY=0x4a4a4a,WHT=0xf2f2f2,YLW=0xfbc02d;
+const CON=[['jack','jack+','diode','dA1',RED],['pd','pd+','diode','dA2',RED],['diode','dK','sw','sw1',RED],['sw','sw2','fuse','fuseR',RED],['fuse','fuseL','xl','in+',RED],['jack','jack-','xl','in-',BLK],['pd','pd-','xl','in-',BLK],['xl','out+','cap','cap+',RED],['xl','out-','cap','cap-',BLK],['cap','cap+','phone','bat+',RED],['cap','cap-','phone','bat-',BLK],['xl','out+','fan','fan+',RED],['xl','out-','fan','fan-',BLK],['hub','hubE','phone','port',GRY],['phone','pk1','pbtn','pb1',WHT],['phone','pk2','pbtn','pb2',YLW]];
 const wireG=new THREE.Group(),portG=new THREE.Group();root.add(wireG);root.add(portG);
-const wmat={};[RED,BLK,GRY].forEach(c=>wmat[c]=M(c,{roughness:0.3,metalness:0.05}));
+const wmat={};[RED,BLK,GRY,WHT,YLW].forEach(c=>wmat[c]=M(c,{roughness:0.3,metalness:0.05}));
 function arc(a,b){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const m=A.clone().lerp(B,0.5);const L=A.distanceTo(B);m.y=Math.min(TOPY-0.3,Math.max(A.y,B.y)+Math.min(1.2,0.15*L+0.3));const q1=A.clone().lerp(m,0.5);q1.y=m.y*0.85+A.y*0.15;const q2=B.clone().lerp(m,0.5);q2.y=m.y*0.85+B.y*0.15;return [A,q1,m,q2,B];}
-let wireLen=0,hubLen=0;
-function rebuildWires(){wireG.children.slice().forEach(c=>{c.geometry.dispose();wireG.remove(c);});wireLen=0;hubLen=0;
- CON.forEach(([a,ta,b,tb,c])=>{const A=P(a,ta),Bp=P(b,tb);const pts=c===GRY?[new THREE.Vector3(...A),new THREE.Vector3(A[0]-0.6,A[1],A[2]),new THREE.Vector3((A[0]+Bp[0])/2-0.3,A[1],(A[2]+Bp[2])/2),new THREE.Vector3(...Bp)]:arc(A,Bp);const cu=new THREE.CatmullRomCurve3(pts);const len=cu.getLength();if(c===GRY)hubLen=len;else wireLen+=len;const m=new THREE.Mesh(new THREE.TubeGeometry(cu,48,c===GRY?0.14:0.075,10,false),wmat[c]);m.castShadow=true;wireG.add(m);});}
+let wireLen=0,hubLen=0,btnLen=0;
+function rebuildWires(){wireG.children.slice().forEach(c=>{c.geometry.dispose();wireG.remove(c);});wireLen=0;hubLen=0;btnLen=0;
+ CON.forEach(([a,ta,b,tb,c])=>{const A=P(a,ta),Bp=P(b,tb);const pts=c===GRY?[new THREE.Vector3(...A),new THREE.Vector3(A[0]-0.6,A[1],A[2]),new THREE.Vector3((A[0]+Bp[0])/2-0.3,A[1],(A[2]+Bp[2])/2),new THREE.Vector3(...Bp)]:arc(A,Bp);const cu=new THREE.CatmullRomCurve3(pts);const len=cu.getLength();const thin=(c===WHT||c===YLW);if(c===GRY)hubLen=len;else if(thin)btnLen=Math.max(btnLen,len);else wireLen+=len;const m=new THREE.Mesh(new THREE.TubeGeometry(cu,48,c===GRY?0.14:(thin?0.04:0.075),10,false),wmat[c]);m.castShadow=true;wireG.add(m);});}
 function rebuildPorts(){portG.children.slice().forEach(c=>{c.geometry.dispose();portG.remove(c);});
  const pl=(w,h,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),portM);m.position.set(x,y,z);m.rotation.y=ry;portG.add(m);};
  const j=byId('jack');const ring=new THREE.Mesh(new THREE.RingGeometry(0.45,0.6,28),portM);ring.position.set(BW/2+0.11,F+j.y+0.6,j.z);ring.rotation.y=Math.PI/2;portG.add(ring);
  const p=byId('pd');pl(1.0,0.45,BW/2+0.11,F+p.y+0.45,p.z,Math.PI/2);
  const s=byId('sw');pl(1.5,1.1,BW/2+0.11,F+s.y+0.5,s.z,Math.PI/2);
  const h=byId('hub');if(h.r===0&&h.z+1.5>IZ-0.4)pl(12.4,0.75,h.x-0.2,F+h.y+0.6,BD/2+0.11,0);
- const pp=P('phone','port');if(pp[0]<-IX+0.6)pl(1.4,0.85,-BW/2-0.11,pp[1],pp[2],Math.PI/2);}
+ const pp=P('phone','port');if(pp[0]<-IX+0.6)pl(1.4,0.85,-BW/2-0.11,pp[1],pp[2],Math.PI/2);
+ const b=byId('pbtn');const rb=new THREE.Mesh(new THREE.RingGeometry(0.34,0.5,28),portM);rb.position.set(b.x,F+b.y+0.5,-BD/2-0.11);portG.add(rb);}
 function check(){const bad=new Set(),msgs=[];
  items.forEach(it=>{const [hx,hz]=ext(it);if(it.x-hx<-IX-0.01||it.x+hx>IX+0.01||it.z-hz<-IZ-0.01||it.z+hz>IZ+0.01||F+it.y+it.h>TOPY+0.01){bad.add(it.id);msgs.push(it.n+' lọt ra ngoài hộp hoặc quá cao');}});
  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];const [ax,az]=ext(a),[bx,bz]=ext(b);if(Math.abs(a.x-b.x)<ax+bx-0.02&&Math.abs(a.z-b.z)<az+bz-0.02&&a.y<b.y+b.h-0.02&&b.y<a.y+a.h-0.02){bad.add(a.id);bad.add(b.id);msgs.push(a.n+' chồng lên '+b.n);}}
@@ -338,11 +355,11 @@ function refresh(){
  items.forEach(it=>{const g=groups[it.id];g.userData.label.d.className='lbl'+(bad.has(it.id)?' bad':(sel===it.id?' sel':''));const b=g.userData.body;if(b&&b.material&&b.material.emissive){b.material.emissive.setHex(bad.has(it.id)?0x7a0000:(sel===it.id?0x0b3d91:0));b.material.emissiveIntensity=(bad.has(it.id)||sel===it.id)?0.45:0;}});
  if(hubLen>15)msgs.push('dây hub cần khoảng '+hubLen.toFixed(1)+' cm, dài hơn dây hub thường có (10–15 cm)');
  const chk=document.getElementById('chk');chk.textContent='';
- const a=document.createElement('div');a.append('Tổng dây đỏ + đen khoảng ');const b1=document.createElement('b');b1.textContent=Math.round(wireLen)+' cm';a.append(b1,' (mỗi màu khoảng '+Math.round(wireLen/2)+' cm). Dây hub tới máy khoảng ');const b2=document.createElement('b');b2.textContent=hubLen.toFixed(1)+' cm';a.append(b2,'.');chk.appendChild(a);
+ const a=document.createElement('div');a.append('Tổng dây đỏ + đen khoảng ');const b1=document.createElement('b');b1.textContent=Math.round(wireLen)+' cm';a.append(b1,' (mỗi màu khoảng '+Math.round(wireLen/2)+' cm). Dây hub tới máy khoảng ');const b2=document.createElement('b');b2.textContent=hubLen.toFixed(1)+' cm';a.append(b2,'. Dây nút nguồn mỗi sợi khoảng ');const b3=document.createElement('b');b3.textContent=Math.ceil(btnLen+2)+' cm';a.append(b3,' (cộng thêm 2 cm để hàn).');chk.appendChild(a);
  const c=document.createElement('div');if(msgs.length){c.className='err';c.textContent='Cần sửa: '+msgs.join('; ')+'.';}else{c.className='ok';c.textContent='Mọi thứ nằm gọn trong hộp, không chồng lên nhau.';}chk.appendChild(c);
  const it=sel&&byId(sel);['bUp','bDn'].forEach(i=>document.getElementById(i).disabled=!sel);document.getElementById('bRot').disabled=!sel||!!(it&&it.wallItem);
  const se=document.getElementById('sel');se.textContent='';
- if(it){const [hx,hz]=ext(it);const bb=document.createElement('b');bb.textContent=it.n;se.append(bb,' · '+it.w+' × '+it.d+' × '+it.h+' cm · cách vách trái '+(it.x-hx+IX).toFixed(1)+' cm, cách vách sau '+(it.z-hz+IZ).toFixed(1)+' cm, cao từ đáy '+it.y.toFixed(2)+' cm'+(it.wallItem?' · gắn trên vách phải, chỉ kéo dọc vách':''));}
+ if(it){const [hx,hz]=ext(it);const bb=document.createElement('b');bb.textContent=it.n;se.append(bb,' · '+it.w+' × '+it.d+' × '+it.h+' cm · cách vách trái '+(it.x-hx+IX).toFixed(1)+' cm, cách vách sau '+(it.z-hz+IZ).toFixed(1)+' cm, cao từ đáy '+it.y.toFixed(2)+' cm'+(it.wallItem?(it.wall==='back'?' · gắn trên vách sau, chỉ kéo dọc vách':' · gắn trên vách phải, chỉ kéo dọc vách'):''));}
  else se.textContent='Bấm giữ một linh kiện rồi kéo để di chuyển, dây tự nối lại. Kéo chỗ trống để xoay góc nhìn.';
 }
 let rx=0.62,ry=-0.55,tg=null,mode=null,px=0,py=0,off=null,pend=false;
@@ -350,7 +367,7 @@ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function setNdc(e){const r=wrap.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);}
 function hitY(yv){root.updateMatrixWorld();const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();const r2=ray.ray.clone().applyMatrix4(inv);const p=new THREE.Vector3();return r2.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-yv),p)?p:null;}
 wrap.addEventListener('pointerdown',e=>{setNdc(e);wrap.setPointerCapture(e.pointerId);const hs=ray.intersectObjects(Object.values(groups),true);const h=hs.find(x=>x.object.userData.id);if(h){sel=h.object.userData.id;const it=byId(sel);const p=hitY(F+it.y);mode='drag';off=p?{x:it.x-p.x,z:it.z-p.z}:{x:0,z:0};}else{mode='orbit';px=e.clientX;py=e.clientY;tg=null;}refresh();});
-wrap.addEventListener('pointermove',e=>{if(!mode)return;if(mode==='orbit'){ry+=(e.clientX-px)*0.008;rx+=(e.clientY-py)*0.006;rx=Math.max(-0.2,Math.min(1.55,rx));px=e.clientX;py=e.clientY;return;}setNdc(e);const it=byId(sel);const p=hitY(F+it.y);if(!p)return;const sn=v=>Math.round(v*4)/4;if(!it.wallItem)it.x=sn(p.x+off.x);it.z=sn(p.z+off.z);if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;refresh();});}});
+wrap.addEventListener('pointermove',e=>{if(!mode)return;if(mode==='orbit'){ry+=(e.clientX-px)*0.008;rx+=(e.clientY-py)*0.006;rx=Math.max(-0.2,Math.min(1.55,rx));px=e.clientX;py=e.clientY;return;}setNdc(e);const it=byId(sel);const p=hitY(F+it.y);if(!p)return;const sn=v=>Math.round(v*4)/4;if(it.wall==='back'){it.x=sn(p.x+off.x);}else{if(!it.wallItem)it.x=sn(p.x+off.x);it.z=sn(p.z+off.z);}if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;refresh();});}});
 wrap.addEventListener('pointerup',()=>{mode=null;});
 document.getElementById('bRot').onclick=()=>{const it=byId(sel);if(!it||it.wallItem)return;it.r=(it.r+1)%4;refresh();};
 document.getElementById('bUp').onclick=()=>{const it=byId(sel);if(!it)return;it.y=Math.round((it.y+0.25)*4)/4;refresh();};
